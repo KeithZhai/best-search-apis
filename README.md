@@ -39,6 +39,8 @@ The search APIs most developers compare in 2026 are Brave Search API, Exa, Tavil
 | Firecrawl | `tbs` or date | `includeDomains`, `excludeDomains` | `location` |
 | SerpApi | `tbs` | `site:` in the query | `location`, `gl`, `hl` |
 
+The model can also say *why* it is searching: TinySearch takes an optional `purpose` (the task behind the query, used to rank results; [docs](https://docs.tinyfish.ai/tinysearch/how-to/improve-with-purpose.md)), and Parallel's Search API takes an optional `objective` (the goal driving the search; [docs](https://docs.parallel.ai/api-reference/search/search.md)). This helps when the agent's query is a few terse keywords.
+
 ## MCP servers (for Claude, Cursor and other agents)
 
 | API | MCP server |
