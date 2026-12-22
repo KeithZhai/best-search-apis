@@ -2,7 +2,7 @@
 
 The search APIs most developers compare in 2026 are Brave Search API, Exa, Tavily, TinySearch (TinyFish), Parallel, You.com, Firecrawl and SerpApi. There is no single best one: the right pick depends on what you are building. For a web app that shows results, look at Brave or You.com. For an AI agent that searches and reads pages on its own, look at Exa, Tavily, TinySearch, Parallel or Firecrawl. For Google's own results page as JSON, look at SerpApi. The tables below compare them on what each provider's docs say.
 
-> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 21, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 22, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
 
 ## The short list, by use case
 
@@ -25,6 +25,40 @@ The search APIs most developers compare in 2026 are Brave Search API, Exa, Tavil
 | [You.com](https://you.com/docs/api-reference/search/v1-search) | You.com's search | Highlights, or the full page as Markdown or HTML, in the same call | Web and news |
 | [Firecrawl](https://docs.firecrawl.dev/features/search) | Search plus Firecrawl's scraper | In the same call with `scrapeOptions` | `sources`: web, news, images, papers |
 | [SerpApi](https://serpapi.com/search-api) | Google and many other engines' results pages | Titles, links, snippets | Organic, ads, local, knowledge graph, shopping, news and more |
+
+## What comes back per result
+
+| Field | Brave (`web.results[]`) | Exa (`results[]`) | Tavily (`results[]`) | TinySearch (`results[]`) | SerpApi (`organic_results[]`) |
+|---|---|---|---|---|---|
+| Title, URL | `title`, `url` | `title`, `url` | `title`, `url` | `title`, `url` | `title`, `link` |
+| Short text | `description` | `highlights` / `summary` (when requested) | `content` | `snippet` | `snippet` |
+| Page text | LLM Context endpoint | `text` (when requested) | `raw_content` (when requested) | with the optional `fetch` parameter | not in the search result |
+| Rank or score | array order | array order | `score` | `position` | `position` |
+| Date | see Brave's response reference | `publishedDate` | `published_date` (when requested) | `date` (some results) | `date` |
+
+Sources: [Brave responses](https://api-dashboard.search.brave.com/app/documentation/web-search/responses), [Exa](https://exa.ai/docs/reference/search), [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search), [TinySearch](https://docs.tinyfish.ai/tinysearch/api/search), [SerpApi organic results](https://serpapi.com/organic-results).
+
+## First call in each
+
+```bash
+# Brave Search API
+curl -G "https://api.search.brave.com/res/v1/web/search" \
+  -H "X-Subscription-Token: $BRAVE_API_KEY" --data-urlencode "q=python 3.14 release notes"
+
+# Exa
+curl -X POST "https://api.exa.ai/search" -H "x-api-key: $EXA_API_KEY" \
+  -H "Content-Type: application/json" -d '{"query": "python 3.14 release notes"}'
+
+# Tavily
+curl -X POST "https://api.tavily.com/search" -H "Authorization: Bearer $TAVILY_API_KEY" \
+  -H "Content-Type: application/json" -d '{"query": "python 3.14 release notes"}'
+
+# TinySearch (TinyFish)
+curl -G "https://api.search.tinyfish.ai" -H "X-API-Key: $TINYFISH_API_KEY" \
+  --data-urlencode "query=python 3.14 release notes"
+```
+
+Keep keys in environment variables, never in code or prompts.
 
 ## Filters you can set
 
@@ -53,6 +87,16 @@ The model can also say *why* it is searching: TinySearch takes an optional `purp
 | You.com | api.you.com/mcp |
 | Firecrawl | mcp.firecrawl.dev/v2/mcp |
 | SerpApi | mcp.serpapi.com/mcp |
+
+## FAQ
+
+**Which search API is best for AI agents?** It depends on how your agent reads. If it wants page text with every search, try Exa, Tavily, You.com or Firecrawl. If it skims results and reads a few pages, try TinySearch (snippets by default, optional `fetch`, off by default) or Parallel with Extract. Test on your own queries.
+
+**Which ones have their own index?** Brave says it runs its own independent index. SerpApi returns other engines' pages. The others describe their own search or retrieval layer; check each provider's docs for how results are sourced.
+
+**Can I use these from Claude or ChatGPT without code?** Yes, through their MCP servers (table above). Most hosted ones sign in with OAuth or an API key.
+
+**Do any of them crawl a whole site?** Firecrawl and Tavily have crawl endpoints; the search APIs above otherwise return results for a query, not a site.
 
 ## How to choose
 
