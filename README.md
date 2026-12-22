@@ -88,6 +88,61 @@ The model can also say *why* it is searching: TinySearch takes an optional `purp
 | Firecrawl | mcp.firecrawl.dev/v2/mcp |
 | SerpApi | mcp.serpapi.com/mcp |
 
+## The APIs, one by one
+
+Listed alphabetically. Each section repeats what the tables above say, with the provider's docs linked.
+
+### [Brave Search API](https://brave.com/search/api/)
+
+- Brave's own independent web index.
+- Description plus extra snippets per result; an LLM Context endpoint returns passages.
+- Filters: `freshness`, `country`, `search_lang`; `site:` in the query.
+- MCP: [brave/brave-search-mcp-server](https://github.com/brave/brave-search-mcp-server), run it yourself.
+
+### [Exa](https://exa.ai/docs/reference/search)
+
+- Search modes through `type`; up to 100 results per call.
+- Text, highlights or a summary per result in the same call.
+- Filters: published dates, include and exclude domains, `category` (company, news, people and more).
+- MCP: mcp.exa.ai/mcp.
+
+### [Firecrawl](https://docs.firecrawl.dev/features/search)
+
+- Search plus Firecrawl's scraper: page content in the same call with `scrapeOptions`.
+- Sources: web, news, images, papers.
+- MCP: mcp.firecrawl.dev/v2/mcp.
+
+### [Parallel](https://docs.parallel.ai/api-reference/search/search.md)
+
+- Search driven by an `objective`; Markdown excerpts per result, full pages from the Extract API.
+- Filters: `after_date`, include and exclude domains.
+- MCP: search.parallel.ai/mcp.
+
+### [SerpApi](https://serpapi.com/search-api)
+
+- Google's and many other engines' results pages as JSON: organic, ads, local, knowledge graph, shopping, news.
+- Titles, links and snippets; no page text in the search call.
+- MCP: mcp.serpapi.com/mcp.
+
+### [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search)
+
+- Page text with `include_raw_content` and an optional generated answer in the same call.
+- `topic`: general, news, finance; crawl and map endpoints for whole sites.
+- MCP: mcp.tavily.com/mcp.
+
+### [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search)
+
+- Web, news (publisher, date) and research-paper results (authors, venue, year, citations).
+- Snippet per result; the optional `fetch` parameter, off by default, adds page content ([OpenAPI](https://agent.tinyfish.ai/v1/openapi/search)); TinyFetch reads up to 10 URLs per call.
+- Filters: `recency_minutes` or a date window, include and exclude domains, `location`, `language`; an optional `purpose` to inform ranking.
+- MCP: agent.tinyfish.ai/mcp.
+
+### [You.com](https://you.com/docs/api-reference/search/v1-search)
+
+- Web and news results; highlights or the full page as Markdown or HTML in the same call.
+- Filters: `freshness`, include and exclude domains, `country`, `language`.
+- MCP: api.you.com/mcp.
+
 ## FAQ
 
 **Which search API is best for AI agents?** It depends on how your agent reads. If it wants page text with every search, try Exa, Tavily, You.com or Firecrawl. If it skims results and reads a few pages, try TinySearch (snippets by default, optional `fetch`, off by default) or Parallel with Extract. Test on your own queries.
@@ -104,6 +159,10 @@ The model can also say *why* it is searching: TinySearch takes an optional `purp
 2. Run them through two or three APIs from the right row of the short list.
 3. Check whether the top 5 results would let your app or agent answer the question, and whether you need page text or only links.
 4. Check the pricing and limits pages yourself; they change often.
+
+## Conclusion
+
+There is no single best search API. Pick by how your product reads results: SerpApi when you need a specific engine's page, Brave or You.com for an app that shows results, and Exa, Tavily, Firecrawl, You.com, Parallel or TinySearch for an agent. Then test two or three on your own queries.
 
 ## Related comparisons
 
