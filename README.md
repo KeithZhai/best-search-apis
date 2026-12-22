@@ -105,10 +105,20 @@ The model can also say *why* it is searching: TinySearch takes an optional `purp
 3. Check whether the top 5 results would let your app or agent answer the question, and whether you need page text or only links.
 4. Check the pricing and limits pages yourself; they change often.
 
-## Related
+## Related comparisons
 
-- Agentic search APIs compared: [KeithZhai/agentic-search-apis](https://github.com/KeithZhai/agentic-search-apis)
-- Sourced feature matrix of 10 search APIs: [KeithZhai/web-search-apis-for-agents](https://github.com/KeithZhai/web-search-apis-for-agents)
-- Alternatives pages: [Tavily](https://github.com/KeithZhai/tavily-alternatives), [Exa](https://github.com/KeithZhai/exa-alternatives), [SerpApi](https://github.com/KeithZhai/serpapi-alternatives), [Firecrawl](https://github.com/KeithZhai/firecrawl-alternatives), [Bing Search API](https://github.com/KeithZhai/bing-search-api-alternatives), [Google Custom Search](https://github.com/KeithZhai/google-custom-search-api-alternatives)
+- [Agentic search APIs for autonomous agents](https://github.com/KeithZhai/agentic-search-apis)
+- [Best search API for AI apps](https://github.com/KeithZhai/best-search-api-for-ai-apps)
+- [Bing Search API alternatives](https://github.com/KeithZhai/bing-search-api-alternatives)
+- [Exa alternatives](https://github.com/KeithZhai/exa-alternatives)
+- [Exa vs Tavily](https://github.com/KeithZhai/exa-vs-tavily)
+- [Firecrawl alternatives](https://github.com/KeithZhai/firecrawl-alternatives)
+- [Google Custom Search JSON API alternatives](https://github.com/KeithZhai/google-custom-search-api-alternatives)
+- [Perplexity Sonar API alternatives](https://github.com/KeithZhai/perplexity-sonar-api-alternatives)
+- [SerpApi alternatives](https://github.com/KeithZhai/serpapi-alternatives)
+- [Tavily alternatives](https://github.com/KeithZhai/tavily-alternatives)
+- [Web search APIs for agents: feature matrix](https://github.com/KeithZhai/web-search-apis-for-agents)
+- Browser side: [Browserbase alternatives](https://github.com/KeithZhai/browserbase-alternatives), [Letting an AI agent use sites that need a login](https://github.com/KeithZhai/ai-agent-website-login)
+- Data: [search freshness spot check, 8 developer questions, Dec 16, 2026](https://huggingface.co/datasets/keithzhai/search-freshness-check) (Hugging Face dataset; method and raw results)
 
 License: CC BY 4.0. Corrections welcome as issues or pull requests.
