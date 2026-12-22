@@ -2,7 +2,7 @@
 
 The search APIs most developers compare in 2026 are Brave Search API, Exa, Tavily, TinySearch (TinyFish), Parallel, You.com, Firecrawl and SerpApi. There is no single best one: the right pick depends on what you are building. For a web app that shows results, look at Brave or You.com. For an AI agent that searches and reads pages on its own, look at Exa, Tavily, TinySearch, Parallel or Firecrawl. For Google's own results page as JSON, look at SerpApi. The tables below compare them on what each provider's docs say.
 
-> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 22, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch, a web search API built for agents (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 22, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
 
 ## The short list, by use case
 
