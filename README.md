@@ -18,7 +18,7 @@ The search APIs most developers compare in 2026 are Brave Search API, Exa, Tavil
 | API | Index or source | Page text | Result types |
 |---|---|---|---|
 | [Brave Search API](https://brave.com/search/api/) | Brave's own independent index | Description plus extra snippets; LLM Context endpoint for passages | Web |
-| [Exa](https://exa.ai/docs/reference/search) | Exa's search, modes via `type` (default auto) | Text, highlights or summary in the same call | `category`: company, news, people and more |
+| [Exa](https://exa.ai/docs/reference/search) | Exa's search, modes via `type` (default auto) | Text, highlights or summary in the same call | `category`: company, news, people and more (marked legacy) |
 | [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | Tavily's search | In the same call with `include_raw_content`; optional generated answer | `topic`: general, news, finance |
 | [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | TinyFish's search | Snippet per result; page content per result with the optional `fetch` parameter (off by default; [OpenAPI](https://agent.tinyfish.ai/v1/openapi/search)), or a separate [TinyFetch](https://docs.tinyfish.ai/tinyfetch/index.md) call | `domain_type`: web, news (publisher, date), research_paper (authors, venue, year, citations) |
 | [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | Parallel's search, driven by an `objective` | Markdown excerpts per result; full pages from the Extract API | Web |
@@ -103,7 +103,7 @@ Listed alphabetically. Each section repeats what the tables above say, with the 
 
 - Search modes through `type`; up to 100 results per call.
 - Text, highlights or a summary per result in the same call.
-- Filters: published dates, include and exclude domains, `category` (company, news, people and more).
+- Filters: published dates, include and exclude domains. The older `category` filter (company, news, people and more) is marked legacy; the docs say to describe the kind of page in the query.
 - MCP: mcp.exa.ai/mcp.
 
 ### [Firecrawl](https://docs.firecrawl.dev/features/search)
