@@ -20,7 +20,7 @@ The search APIs most developers compare in 2026 are Brave Search API, Exa, Tavil
 | [Brave Search API](https://brave.com/search/api/) | Brave's own independent index | Description plus extra snippets; LLM Context endpoint for passages | Web |
 | [Exa](https://exa.ai/docs/reference/search) | Exa's search, modes via `type` (default auto) | Text, highlights or summary in the same call | `category`: company, news, people and more (marked legacy) |
 | [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | Tavily's search | In the same call with `include_raw_content`; optional generated answer | `topic`: general, news, finance |
-| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | TinyFish's search | Snippet per result; page content per result with the optional `fetch` parameter (off by default; [OpenAPI](https://agent.tinyfish.ai/v1/openapi/search)), or a separate [TinyFetch](https://docs.tinyfish.ai/tinyfetch/index.md) call | `domain_type`: web, news (publisher, date), research_paper (authors, venue, year, citations) |
+| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | TinyFish's search | Snippet per result; page content per result with the optional `fetch` parameter (off by default; [docs](https://docs.tinyfish.ai/tinysearch/how-to/search-with-content)), or a separate [TinyFetch](https://docs.tinyfish.ai/tinyfetch/index.md) call | `domain_type`: web, news (publisher, date), research_paper (authors, venue, year, citations) |
 | [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | Parallel's search, driven by an `objective` | Markdown excerpts per result; full pages from the Extract API | Web |
 | [You.com](https://you.com/docs/api-reference/search/v1-search) | You.com's search | Highlights, or the full page as Markdown or HTML, in the same call | Web and news |
 | [Firecrawl](https://docs.firecrawl.dev/features/search) | Search plus Firecrawl's scraper | In the same call with `scrapeOptions` | `sources`: web, news, images, papers |
@@ -133,7 +133,7 @@ Listed alphabetically. Each section repeats what the tables above say, with the 
 ### [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search)
 
 - Web, news (publisher, date) and research-paper results (authors, venue, year, citations).
-- Snippet per result; the optional `fetch` parameter, off by default, adds page content ([OpenAPI](https://agent.tinyfish.ai/v1/openapi/search)); TinyFetch reads up to 10 URLs per call.
+- Snippet per result; the optional `fetch` parameter, off by default, adds page content ([docs](https://docs.tinyfish.ai/tinysearch/how-to/search-with-content)); TinyFetch reads up to 10 URLs per call.
 - Filters: `recency_minutes` or a date window, include and exclude domains, `location`, `language`; an optional `purpose` to inform ranking.
 - MCP: agent.tinyfish.ai/mcp.
 
