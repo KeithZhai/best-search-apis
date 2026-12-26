@@ -66,7 +66,7 @@ Keep keys in environment variables, never in code or prompts.
 |---|---|---|---|
 | Brave Search API | `freshness`: pd, pw, pm, py, or a range | `site:` in the query | `country`, `search_lang` |
 | Exa | `startPublishedDate`, `endPublishedDate` | `includeDomains`, `excludeDomains` | `userLocation` |
-| Tavily | `time_range`, or `start_date` / `end_date` | `include_domains`, `exclude_domains` | `country` (with topic general) |
+| Tavily | `time_range`, or `start_date` / `end_date` | `include_domains`, `exclude_domains` | `country`: a lowercase country name such as `germany` (with topic general) |
 | TinySearch (TinyFish) | `recency_minutes`, or `after_date` / `before_date` | `include_domains`, `exclude_domains` | `location`, `language` |
 | Parallel | `after_date` | `include_domains`, `exclude_domains` | Not covered on the linked page |
 | You.com | `freshness`: day, week, month, year, or a range | `include_domains`, `exclude_domains` | `country`, `language` |
