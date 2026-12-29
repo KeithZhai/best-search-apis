@@ -20,7 +20,7 @@ The search APIs most developers compare in 2026 are Brave Search API, Exa, Tavil
 | [Brave Search API](https://brave.com/search/api/) | Brave's own independent index | Description plus extra snippets; LLM Context endpoint for passages | Web |
 | [Exa](https://exa.ai/docs/reference/search) | Exa's search, modes via `type` (default auto) | Text, highlights or summary in the same call | `category`: company, news, people and more (marked legacy) |
 | [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | Tavily's search | In the same call with `include_raw_content`; optional generated answer | `topic`: general, news, finance |
-| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | TinyFish's search | Snippet per result; page content per result with the optional `fetch` parameter (off by default; [docs](https://docs.tinyfish.ai/tinysearch/how-to/search-with-content)), or a separate [TinyFetch](https://docs.tinyfish.ai/tinyfetch/index.md) call | `domain_type`: web, news (publisher, date), research_paper (authors, venue, year, citations) |
+| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | TinyFish's search | Snippet per result; full page text through a separate [TinyFetch](https://docs.tinyfish.ai/tinyfetch/index.md) call ([search, then fetch](https://docs.tinyfish.ai/tinysearch/how-to/search-then-fetch.md)) | `domain_type`: web, news (publisher, date), research_paper (authors, venue, year, citations) |
 | [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | Parallel's search, driven by an `objective` | Markdown excerpts per result; full pages from the Extract API | Web |
 | [You.com](https://you.com/docs/api-reference/search/v1-search) | You.com's search | Highlights, or the full page as Markdown or HTML, in the same call | Web and news |
 | [Firecrawl](https://docs.firecrawl.dev/features/search) | Search plus Firecrawl's scraper | In the same call with `scrapeOptions` | `sources`: web, news, images, papers |
@@ -32,7 +32,7 @@ The search APIs most developers compare in 2026 are Brave Search API, Exa, Tavil
 |---|---|---|---|---|---|
 | Title, URL | `title`, `url` | `title`, `url` | `title`, `url` | `title`, `url` | `title`, `link` |
 | Short text | `description` | `highlights` / `summary` (when requested) | `content` | `snippet` | `snippet` |
-| Page text | LLM Context endpoint | `text` (when requested) | `raw_content` (when requested) | with the optional `fetch` parameter | not in the search result |
+| Page text | LLM Context endpoint | `text` (when requested) | `raw_content` (when requested) | separate TinyFetch call | not in the search result |
 | Rank or score | array order | array order | `score` | `position` | `position` |
 | Date | see Brave's response reference | `publishedDate` | `published_date` (when requested) | `date` (some results) | `date` |
 
@@ -133,7 +133,7 @@ Listed alphabetically. Each section repeats what the tables above say, with the 
 ### [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search)
 
 - Web, news (publisher, date) and research-paper results (authors, venue, year, citations).
-- Snippet per result; the optional `fetch` parameter, off by default, adds page content ([docs](https://docs.tinyfish.ai/tinysearch/how-to/search-with-content)); TinyFetch reads up to 10 URLs per call.
+- Snippet per result; TinyFetch reads full page text for up to 10 URLs per call ([search, then fetch](https://docs.tinyfish.ai/tinysearch/how-to/search-then-fetch.md)).
 - Filters: `recency_minutes` or a date window, include and exclude domains, `location`, `language`; an optional `purpose` to inform ranking.
 - MCP: agent.tinyfish.ai/mcp.
 
@@ -145,7 +145,7 @@ Listed alphabetically. Each section repeats what the tables above say, with the 
 
 ## FAQ
 
-**Which search API is best for AI agents?** It depends on how your agent reads. If it wants page text with every search, try Exa, Tavily, You.com or Firecrawl. If it skims results and reads a few pages, try TinySearch (snippets by default, optional `fetch`, off by default) or Parallel with Extract. Test on your own queries.
+**Which search API is best for AI agents?** It depends on how your agent reads. If it wants page text with every search, try Exa, Tavily, You.com or Firecrawl. If it skims results and reads a few pages, try TinySearch (snippets, then TinyFetch for page text) or Parallel with Extract. Test on your own queries.
 
 **Which ones have their own index?** Brave says it runs its own independent index. SerpApi returns other engines' pages. The others describe their own search or retrieval layer; check each provider's docs for how results are sourced.
 
