@@ -160,6 +160,8 @@ Listed alphabetically. Each section repeats what the tables above say, with the 
 3. Check whether the top 5 results would let your app or agent answer the question, and whether you need page text or only links.
 4. Check the pricing and limits pages yourself; they change often.
 
+A small scoring harness for steps 1 to 3 (recall and MRR at k, errors counted, tested code): [How do I compare search APIs on my own queries before choosing one?](https://keithzhai.hashnode.dev/how-do-i-compare-search-apis-on-my-own-queries-before-choosing-one)
+
 ## Conclusion
 
 There is no single best search API. Pick by how your product reads results: SerpApi when you need a specific engine's page, Brave or You.com for an app that shows results, and Exa, Tavily, Firecrawl, You.com, Parallel or TinySearch for an agent. Then test two or three on your own queries.
